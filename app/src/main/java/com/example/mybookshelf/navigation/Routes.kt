@@ -9,4 +9,5 @@ sealed class Routes: NavKey {
 
     @Serializable
     data class Home(val name: String): Routes()
+    data object AddEdit: Routes()
 }
