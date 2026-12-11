@@ -1,19 +1,17 @@
 package com.example.mybookshelf.screens.login
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,83 +24,64 @@ import com.example.mybookshelf.R
 import kotlin.system.exitProcess
 
 @Composable
-fun LoginScreen(goToHome: (String) -> Unit, loginViewModel: LoginViewModel) {
+fun LoginScreen(loginViewModel: LoginViewModel, goToHome: (String) -> Unit) {
     Column(modifier = Modifier.fillMaxSize()) {
-        Scaffold {innerPadding ->
-            Column(modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-            ) {
-                Box(modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                    contentAlignment = Alignment.TopEnd
-                ) {
-                    Header()
-                    Logo(modifier = Modifier.align(Alignment.Center))
-                }
-
-                Box(modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                    contentAlignment = Alignment.TopCenter
-                ) {
-                    Body(goToHome = goToHome,
-                        loginViewModel = LoginViewModel())
-                    Footer(Modifier.align(Alignment.BottomCenter))
-                }
-            }
+        Box(modifier = Modifier
+            .fillMaxWidth()
+            .weight(1f),
+            contentAlignment = Alignment.TopEnd) {
+            Header()
+            Logo(Modifier.align(Alignment.Center))
+        }
+        Box(modifier = Modifier
+            .fillMaxWidth()
+            .weight(1f),
+            contentAlignment = Alignment.TopCenter) {
+            Body(loginViewModel = loginViewModel, doLogin = goToHome)
+            Footer(Modifier.align(Alignment.BottomCenter))
         }
     }
 }
-
 @Composable
 fun Header() {
-    IconButton(
-        onClick = { exitProcess(0) },
-    ) {
+    IconButton(modifier = Modifier.padding(top=30.dp),
+        onClick = { exitProcess(0) }) {
         Icon(
-            imageVector = Icons.Filled.Close,
-            contentDescription = "Close"
+            painter = painterResource(R.drawable.ic_close),
+            contentDescription = "Close application"
         )
     }
 }
 
 @Composable
 fun Logo(modifier: Modifier) {
-    Image(
+    Image(modifier = modifier,
         painter = painterResource(R.drawable.logo_mybookshelf),
-        contentDescription = "Application Logo",
-        modifier = modifier
-    )
+        contentDescription = "Application logo")
 }
 
 @Composable
-fun Body(goToHome: (String) -> Unit, loginViewModel: LoginViewModel) {
+fun Body(loginViewModel: LoginViewModel, doLogin: (String) -> Unit) {
     val userName by loginViewModel.userName.observeAsState("")
     val password by loginViewModel.password.observeAsState("")
-    Column(modifier = Modifier
-        .fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    Column(modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally) {
         UserName(userName) { loginViewModel.onLoginChange(userName = it, password = password) }
-        Password(password) {loginViewModel.onLoginChange(userName = userName, password = it)}
-        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+        Password(password) { loginViewModel.onLoginChange(userName = userName, password = it)}
+        Row() {
             RegisterButton()
-            LoginButton(userName, goToHome)
+            Spacer(modifier = Modifier.width(24.dp))
+            LoginButton(userName, doLogin)
         }
-        HorizontalDivider(modifier = Modifier
-            .padding(18.dp),
-            thickness = 1.dp
-        )
+        HorizontalDivider(modifier = Modifier.padding(18.dp),
+            thickness = 1.dp)
         SocialLogin()
     }
 }
 
 @Composable
 fun Footer(modifier: Modifier) {
-    Text(
-        text = "Version 1.0.0 Sergio",
-        modifier = modifier.padding(bottom = 16.dp)
-    )
+    Text(modifier = modifier
+        .padding(bottom = 16.dp),
+        text = "Created by David Antolín (v:1.0.0)")
 }

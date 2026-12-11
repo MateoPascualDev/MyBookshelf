@@ -26,90 +26,72 @@ import androidx.compose.ui.unit.dp
 import com.example.mybookshelf.R
 
 @Composable
-fun UserName(userName: String, onNameChange: (String) -> Unit) {
-    TextField(
+fun UserName(userName:String, updateUserName: (String) -> Unit) {
+    TextField(modifier = Modifier
+        .fillMaxWidth()
+        .padding(horizontal = 48.dp,
+            vertical = 12.dp),
         value = userName,
-        onValueChange = { onNameChange(it) },
-        placeholder = {
-            Text(
-                text = "Username",
-                color = Color.Gray,
-                fontStyle = FontStyle.Italic
-            )
-        },
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 12.dp),
-    )
+        onValueChange = { updateUserName(it) },
+        placeholder = { Text(text = "User name",
+            color = Color.Gray,
+            fontStyle = FontStyle.Italic)})
 }
 
 @Composable
 fun Password(password: String, onPasswordChange: (String) -> Unit) {
-
     var passVisibility by rememberSaveable { mutableStateOf(false) }
-    TextField(
+    TextField(modifier = Modifier
+        .fillMaxWidth()
+        .padding(horizontal = 48.dp,
+            vertical = 12.dp),
         value = password,
-        onValueChange = { onPasswordChange(it)},
-        placeholder = {
-            Text(
-                text = "Password",
-                color = Color.Gray,
-                fontStyle = FontStyle.Italic
-            )
-        },
+        onValueChange = { onPasswordChange(it) },
+        placeholder = { Text(text = "Password",
+            color = Color.Gray,
+            fontStyle = FontStyle.Italic)},
         trailingIcon = {
             val eyeIcon = if(passVisibility) R.drawable.ic_visible
             else R.drawable.ic_not_visible
-            Icon(
-                painter = painterResource(eyeIcon),
-                contentDescription = if (passVisibility) "Password visible"
-                else "Password not visible",
-                    modifier = Modifier.clickable {
-                        passVisibility = !passVisibility
-                    }
-            )
+            Icon(painter = painterResource(eyeIcon),
+                contentDescription = if(passVisibility) "Password is visible"
+                else "Passowrd is hidden",
+                modifier = Modifier.clickable { passVisibility = !passVisibility})
         },
-        visualTransformation = if (passVisibility) PasswordVisualTransformation()
-        else VisualTransformation.None,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 12.dp),
+        visualTransformation = if(passVisibility) PasswordVisualTransformation()
+        else VisualTransformation.None
     )
 }
-
 @Composable
 fun RegisterButton() {
-    Button(
-        onClick = { /* Registrar nuevo usuario */ },
-        modifier = Modifier.width(100.dp)
-    ) {
+    Button(modifier = Modifier.width(100.dp),
+        onClick = {
+            // Registrar nuevo usuario
+        }) {
         Text("Register")
     }
 }
 
 @Composable
-fun LoginButton(userName: String, goToLogin: (String) -> Unit) {
-    Button(
-        onClick = {goToLogin(userName)},
-        modifier = Modifier.width(100.dp)
-    ) {
+fun LoginButton(userName:String, doLogin: (String) -> Unit) {
+    Button(modifier = Modifier.width(100.dp),
+        onClick = { doLogin(userName) }) {
         Text("Login")
     }
 }
+
 @Composable
 fun SocialLogin() {
-    Row(modifier = Modifier
-        .clickable { /* Iniciar sesión con Google */ }
-    ) {
-        Image(
+    Row(modifier = Modifier.clickable{
+        // Acción para loguearse con Google
+    }) {
+        Image(modifier = Modifier
+            .size(24.dp),
             painter = painterResource(R.drawable.google_logo),
-            contentDescription = "Google logo",
-            modifier = Modifier.size(24.dp)
-        )
-        Text(
-            text = "Iniciar sesión con Google",
+            contentDescription = "Google logo")
+        Text("Login with Google",
             fontStyle = FontStyle.Italic,
-            modifier = Modifier.padding(horizontal = 8.dp)
-        )
+            modifier = Modifier
+                .padding(horizontal = 8.dp))
     }
 }

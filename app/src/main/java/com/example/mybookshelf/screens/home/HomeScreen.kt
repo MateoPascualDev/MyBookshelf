@@ -18,7 +18,7 @@ import com.example.mybookshelf.screens.home.HomeNavigationBar
 import com.example.mybookshelf.screens.home.HomeTopBar
 import com.example.mybookshelf.screens.home.filterBookList
 import com.example.mybookshelf.screens.home.getNameCleared
-import com.example.mybookshelf.domain.model.Book
+import com.example.mybookshelf.data.repository.LocalBooksRepository
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,8 +30,8 @@ fun HomeScreen(
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     val contentIndex = rememberSaveable { mutableStateOf(0) }
-    val bookList = remember { mutableStateOf(emptyList<Book>()) }
-    val bookListFiltered = filterBookList(bookList.value, contentIndex.value)
+    val bookList = remember { LocalBooksRepository().getAllBooks() }
+    val bookListFiltered = filterBookList(bookList, contentIndex.value)
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
